@@ -10,6 +10,7 @@ Zrobiłam także wyznaczone zadania dotyczące także pętli, skryptów.
 Pomyślnie skonfigurowałam dostęp SSH do klastra WCSS BEM2. Działa poprawnie.
 
 ## Blok 2
+
 ### Ćwiczenie 2.1
 2.1
 
@@ -37,3 +38,58 @@ W katalogu reads znajduje się 12 plików FASTQ. Średnio jeden plik FASTQ zajmu
 7) plik 22.gtf zawiera hierarchię cech (gene, transcript, exon, CDS, UTR, start kodon, stop kodon, selenocysteine), natomiast ERCC92.gtf zawiera wyłącznie 92 wpisy typu exon (po jednym na każdy syntetyczny transkrypt), ponieważ wyłącznie sztuczne transkrypty kontrolne, których sekwencje są znane i nie wymagają bardziej szczegółowej anotacji.
 
 
+### Ćwiczenie 2.3
+
+1) Znak 'F' koduje jakość Q=37 (70-33), ':' jakość Q=25 (58-33), a ',' Q=11 (44-33).
+
+2) Liczba odczytów ze średnią jakością poniżej 30: 33
+
+3) Najczęściej występujący znak w 1000 odczytach to 'J' występuje 25804 razy. Odpowiada jakości Q41.
+
+
+### Ćwiczenie 2.4
+
+1) Nieprawidłowości: Per base sequence content. Ostrzeżenia: Per sequence GC content, Sequence Duplication Levels, Overrepresented sequences.
+
+2) Czy to prawdziwy problem, czy oczekiwana cecha danych RNA-seq?
+
+* Per base sequence content - oczekiwana cecha RNA-seq, ponieważ nierównomierny udział nukleotydów na pierwszych 10-12 pozycjach odczytu wynika z zastosowania losowych starterów heksamerowych podczas syntezy cDNA
+
+* Per sequence GC content - na wykresie widoczne są dodatkowe piki, które mogą wynikać z różnej zawartości GC w silnie eksprymowanych transkryptach. Mogą jednak również wskazywać na zanieczyszczenie próbki.
+
+* Sequence Duplication Levels - wysoki poziom duplikacji jest w RNA-seq normalny, , ponieważ geny o wysokiej ekspresji mogą generować wiele identycznych odczytów
+
+* Overrepresented sequences - RNA-seq mogą występować bardzo liczne sekwencje pochodzące z silnie eksprymowanych genów lub rRNA.
+Nie musi to oznaczać problemu z próbką, o ile nie są to sekwencje adapterów.
+
+3) Odczyt R2 ma zwykle niższą jakość niż R1, szczególnie na końcu 3’, ponieważ jest sekwencjonowany w drugiej kolejności, 
+gdy odczynniki są już częściowo zużyte, a narastające defazowanie osłabia sygnał fluorescencyjny.
+
+
+### Ćwiczenie 2.5
+
+Odpowiedzi zapisano do blok2/wnioski_qc.md.
+
+### Ćwiczenie 2.6
+
+1) Przetestowano skrypt - zadziałał poprawnie. 
+
+2) Dodano skrypt, raport MultiQC, i plik wnioski_qc.md. 
+
+3) Dane UHR i HBR pobrałam z materiałów do ćwiczeń na classromie. Były to dane: 
+HBR (tkanka mózgowa) oraz UHR (mieszanina linii komórek nowotworowych z różnych tkanek. 
+Pliki FASTQ RNA-seq paired-end oraz pliki referencyjne zostały sprawdzone za pomocą sumy kontrolnej MD5, która była zgodna.
+Przed rozpoczęciem analizy sprawdziłam również rozmiary plików, liczbę odczytów w 
+poszczególnych próbkach oraz zgodność liczby odczytów R1 i R2, identyfikatory odczytów w parach oraz zawartość plików anotacji GTF. 
+Przeanalizowałam następnie znaki jakości w plikach FASTQ.
+Zgodnie z instrukcją dalszą przeprowadziłam fastp.
+Zastosowałam automatyczne wykrywanie adapterów (--detect_adapter_for_pe), 
+przycinanie końców odczytów na podstawie jakości (--cut_tail), 
+ustawiłam minimalną średnią jakość na Q20 (--cut_mean_quality 20), 
+próg jakości pojedynczej zasady na Q20 (--qualified_quality_phred 20) 
+oraz minimalną długość odczytu na 50 nukleotydów (--length_required 50). 
+Do analizy użyłam 4 wątków.
+Kolejno wykonałam FastQC i MultiQC, gdzie wyniki zebrane zostały do raportu zbiorczego.
+Potok wykonanych operacji został zapisany w skrypcie qc.sh.
+
+4) Wypchnięto zmiany na GitHubie.
