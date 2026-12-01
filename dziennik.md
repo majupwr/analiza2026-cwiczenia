@@ -9,3 +9,8 @@ Zrobiłam także wyznaczone zadania dotyczące także pętli, skryptów.
 
 Pomyślnie skonfigurowałam dostęp SSH do klastra WCSS BEM2. Działa poprawnie.
 
+## Blok 2
+2.1
+2) Wynik sprawdzenia sumy MD5:
+e7b37e5bb577dfa668be43f44a3419e3  sample_data.zip
+Suma jest zgodna z plikiem sample_data.zip.md5.
