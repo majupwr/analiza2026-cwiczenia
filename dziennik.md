@@ -93,3 +93,77 @@ Kolejno wykonałam FastQC i MultiQC, gdzie wyniki zebrane zostały do raportu zb
 Potok wykonanych operacji został zapisany w skrypcie qc.sh.
 
 4) Wypchnięto zmiany na GitHubie.
+
+
+## Blok 3
+
+### Ćwiczenie 3.1
+
+1) Utworzyłam i aktywowałam środowisko align, zawierjące narzędzia HISAT2 i samtools.
+
+2) W repozytorium dla bloku 3 powstały katalogi skrypty i raporty.
+
+3) Zainstalowane wersjeL
+- HISAT2 2.2.3
+- samtools 1.25
+
+### Ćwiczenie 3.2
+
+1) Zbudowano połączoną referencję i indeks zgodnie z punktami 5.1-5.3. Liczba sekwencji w genome.fa to 93.
+
+2) Plik .ss ma 7605 linii, a plik .exon 6603.
+
+3) Katalog 'wyniki/blok3/{refs,bam,logs}' zajmuje 156M.
+
+### Ćwiczenie 3.3
+
+1) Próbkę HBR_1 zmapowano według komend z instrukcji programem HISAT2 do 
+połączonej referencji chromosomu 22 i sekwencji ERCC. 
+Wynik zapisano w posortowanym pliku BAM, a następnie utworzono jego indeks (.bai).
+
+2) Wyniki
+
+**HISAT2** 
+* liczba par odczytów: 117 079,
+* odsetek zmapowanych: 99.92%,
+* odsetek *properly paired*: 99.24%.
+
+
+**flagstat**
+* liczba par odczytów: 117 079,
+* odsetek zmapowanych: 99.92%,
+* odsetek *properly paired*: 99.86%.
+
+
+3) Wyniki są spójne. Niewielka różnica wynika ze sposobu klasyfikowania
+i zliczania odczytów.
+
+### Ćwiczenie 3.4
+
+1) Odczyty:
+* Pozycja 15784998, CIGAR:60M2114N40M, przerwa 2114 pz w genomie (intron)
+* Pozycja 15785022, CIGAR:36M3527N64M, przerwa 3537 pz w genomie (intron)
+* Pozycja 15788613, CIGAR:87M120N13M, przerwa 120 pz w genomie (intron)
+
+2) HBR_1.bam ma 23444 rekordów z N w CIGAR.
+
+3) Najkrótsza przerwa N w pierwszej setce odczytów to 82 nt, a najdłuższa 19720 nt.
+
+### Ćwiczenie 3.5
+
+Uruchomiono skrypt 'mapuj.sh', wykonujący mapowanie przyciętych odczytów
+próbek za pomocą HISAT2. Wyniki zostały zapisane w plikach BAM, a następnie posortowane,
+zaindeksowane za pomocą samtools.
+Wyniki i wnioski zapisano w osobnym pliku 'blok3/wnioski_mapowanie.md'.
+
+
+### Ćwiczenia 3.6
+
+Zweryfikowano w IGV referencję GFT oraz BAM HBR i UHR z końcówką _1.
+
+
+### Ćwiczenia 3.7
+
+Skrypt 'mapuj.sh' zadziałał bez błędu. Do repozytorium dodano skrypt, 
+raport MultiQC i wnioski.
+
