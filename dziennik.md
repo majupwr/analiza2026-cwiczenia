@@ -113,7 +113,7 @@ Potok wykonanych operacji został zapisany w skrypcie qc.sh.
 
 2) Plik .ss ma 7605 linii, a plik .exon 6603.
 
-3) Katalog 'wyniki/blok3/{refs,bam,logs}' zajmuje 156M.
+3) Katalog `wyniki/blok3/{refs,bam,logs}` zajmuje 156M.
 
 ### Ćwiczenie 3.3
 
@@ -151,10 +151,10 @@ i zliczania odczytów.
 
 ### Ćwiczenie 3.5
 
-Uruchomiono skrypt 'mapuj.sh', wykonujący mapowanie przyciętych odczytów
+Uruchomiono skrypt `mapuj.sh`, wykonujący mapowanie przyciętych odczytów
 próbek za pomocą HISAT2. Wyniki zostały zapisane w plikach BAM, a następnie posortowane,
 zaindeksowane za pomocą samtools.
-Wyniki i wnioski zapisano w osobnym pliku 'blok3/wnioski_mapowanie.md'.
+Wyniki i wnioski zapisano w osobnym pliku `blok3/wnioski_mapowanie.md`.
 
 
 ### Ćwiczenia 3.6
@@ -167,3 +167,28 @@ Zweryfikowano w IGV referencję GFT oraz BAM HBR i UHR z końcówką _1.
 Skrypt 'mapuj.sh' zadziałał bez błędu. Do repozytorium dodano skrypt, 
 raport MultiQC i wnioski.
 
+Wejściem do mapowania były przycięte pliki FASTQ z bloku 2, analizowano
+6 próbek, dla każdej dwa pliki R1 i R2.
+Indeks HISAT2 przygotowano na podstawie połączonej referencji chromosomu 
+22 i sekwencji ERCC92. Połączono również odpowiadające im pliki GTF. 
+Z adnotacji wyodrębniono miejsca splicingowe i eksony, a następnie 
+zbudowano indeks.
+
+Jakość mapowania oceniono na podstawie HISAT2, samtools i MultiQC. 
+Około 99% odczytów zostało zmapowanych. 
+Próbki HBR miały niewiele wyższy odsetek poprawnie sparowanych odczytów niż UHR.
+
+### Ćwiczenia 3.8
+
+Zbudowane zostało środowisko conda o nazwie star, zawierające narzędzia STAR i samtools.
+Wersja STAR: 2.7.10b.
+
+Parametry dla indeks star:
+* Użyto połączonej referencji chr22 i ERCC92 oraz odpowiadającej jej adnotacji GTF, tak jak przy HISAT2.
+* Parametr `--sjdbOverhang` ustawiono na 99, ponieważ maksymalna długość
+ przyciętych odczytów wynosiła 100 nt.
+* Parametr `--genomeSAindexNbases` ustawiono na 11, zgodnie ze wzorem 
+z instrukcji i długością referencji wynoszącą 50 901 224 zasad.
+
+Próbki zmapowano skryptem `mapuj_star.sh`. Wnioski zapisano w 
+`blok3/wnioski_mapowanie.md`.
